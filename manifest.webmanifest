@@ -8,8 +8,8 @@
  "id": "./",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#0b0b0d",
- "theme_color": "#0b0b0d",
+ "background_color": "#D01E28",
+ "theme_color": "#D01E28",
  "categories": [
   "health",
   "fitness",
