@@ -1,0 +1,5 @@
+SUIVI FLUIDE PRO - paquet à mettre en ligne (GitHub Pages)
+
+Contenu : index.html (l'appli), sw.js (hors ligne + mises à jour), manifest.webmanifest, icons/, apple-touch-icon.png, .nojekyll
+Déposer TOUT le contenu de ce dossier à la racine du dépôt GitHub.
+Mettre à jour plus tard : remplacer seulement index.html (et incrémenter la version dans sw.js si tu veux forcer le cache).
