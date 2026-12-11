@@ -1,5 +1,5 @@
 /* Service worker : hors ligne + mises à jour automatiques */
-const V="2026.12.09-7",CORE="sf-core-"+V,RUN="sf-run";
+const V="2026.12.10-2",CORE="sf-core-"+V,RUN="sf-run";
 const PRE=["./","index.html","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","apple-touch-icon.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CORE).then(c=>c.addAll(PRE.map(u=>new Request(u,{cache:"reload"})))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith("sf-core-")&&n!==CORE).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
