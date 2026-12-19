@@ -1,12 +1,7 @@
-/* Service worker : hors ligne + mises à jour automatiques */
-const V="2026.12.17-1",CORE="sf-core-"+V,RUN="sf-run";
-const PRE=["./","index.html","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","apple-touch-icon.png"];
-self.addEventListener("install",e=>{e.waitUntil(caches.open(CORE).then(c=>c.addAll(PRE.map(u=>new Request(u,{cache:"reload"})))).then(()=>self.skipWaiting()))});
-self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith("sf-core-")&&n!==CORE).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
-self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;const u=new URL(r.url);
- // Page et fichiers de l'appli : réseau d'abord (toujours la dernière version), cache si hors ligne
- if(u.origin===location.origin){e.respondWith(fetch(r,{cache:"no-cache"}).then(res=>{if(res.ok){const cp=res.clone();caches.open(CORE).then(c=>c.put(r,cp))}return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||(r.mode==="navigate"?caches.match("index.html"):Response.error()))));return}
- // Bibliothèque de lecture des codes-barres : cache d'abord, mise à jour en arrière-plan
- if(u.hostname==="cdn.jsdelivr.net"){e.respondWith(caches.open(RUN).then(c=>c.match(r).then(m=>{const f=fetch(r).then(res=>{if(res.ok)c.put(r,res.clone());return res}).catch(()=>m);return m||f})));return}
- // Open Food Facts, Wikipédia : réseau uniquement (jamais mis en cache)
-});
+/* H Tracking : service worker. Changer VER à chaque nouvelle version pour forcer la mise à jour. */
+const VER="2026.12.19-5",CACHE="ht-"+VER,SHELL=["./","index.html","manifest.webmanifest","apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/icon-512-maskable.png","fonts/playfair-display-latin-400-normal.woff2","fonts/playfair-display-latin-600-normal.woff2","fonts/playfair-display-latin-700-normal.woff2","fonts/playfair-display-latin-ext-400-normal.woff2","fonts/playfair-display-latin-ext-600-normal.woff2","fonts/playfair-display-latin-ext-700-normal.woff2","fonts/playfair-display-latin-800-normal.woff2","fonts/playfair-display-latin-ext-800-normal.woff2"];
+self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
+self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("ht-")&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;const u=new URL(r.url);if(u.origin!==location.origin)return;
+ if(r.mode==="navigate"){e.respondWith(fetch(r).then(x=>{const c=x.clone();caches.open(CACHE).then(h=>h.put("index.html",c));return x}).catch(()=>caches.match("index.html")));return}
+ e.respondWith(caches.match(r).then(m=>m||fetch(r).then(x=>{if(x.ok){const c=x.clone();caches.open(CACHE).then(h=>h.put(r,c))}return x})))});
