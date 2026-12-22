@@ -1,6 +1,6 @@
 # Mettre à jour H Tracking sur GitHub
 
-Version : 2026.12.22-2
+Version : 2026.12.22-7
 
 1. Sauvegarde d'abord : dans l'appli, Réglages, export JSON (fichier de sauvegarde de tes données, à garder).
 2. Sur GitHub, ouvre ton dépôt, puis « Add file » > « Upload files ».
